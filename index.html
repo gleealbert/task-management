@@ -1,0 +1,200 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task management system</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./assets/fontawesome-free-7.2.0-web/css/all.min.css">
+    <script src="./assets/tailwind/tailwind.js"></script>
+</head>
+<body class="bg-slate-50 font-sans text-slate-800 antialiased">
+
+    <div class="flex h-screen overflow-hidden">
+        
+        <aside id="sidebar" class="hidden w-64 flex-shrink-0 border-r border-slate-200 bg-white md:flex md:flex-col">
+            <div class="flex h-16 items-center px-6 border-b border-slate-100">
+                <span class="text-lg font-bold tracking-tight text-indigo-600">Task System</span>
+            </div>
+            <nav class="flex-1 space-y-1 px-4 py-4">
+                <a href="#" class="flex items-center rounded-lg bg-indigo-50 px-4 py-2.5 text-sm font-semibold text-indigo-700">
+                    Todo
+                </a>
+                <a href="./task.html" class="flex items-center rounded-lg px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900">
+                    Add Tasks
+                </a>
+                <div class="relative inline-block text-left w-full">
+                    <button id="dropdownButton"  class="flex items-center rounded-lg px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900">Settings</button>
+
+                    <div 
+                        id="dropdownMenu"
+                        class="hidden absolute left-0 z-10 mt-2 w-56 origin-top-left rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none"
+                    >
+                        <div class="py-1" role="none">
+                            <a href="#profile" class="group flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900">
+                                Change Email
+                            </a>
+                            
+                            <a href="#privacy" class="group flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900">
+                                Reset Password
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+            </nav>
+            <div class="mb-4 p-1">
+                <button id="logout" class="float-right p-2 rounded-md hover:text-indigo-900 text-indigo-600 hover:bg-indigo-300  ">Logout</button>
+            </div>
+        </aside>
+
+        <div class="flex flex-1 flex-col overflow-y-auto">
+            <header class="sticky top-0 z-10 flex h-16 flex-shrink-0 bg-white border-b border-slate-200 px-4 sm:px-6 lg:px-8">
+                <button onclick="openSidebar()" type="button" class="inline-flex items-center justify-center rounded-md p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-600 md:hidden">
+                    <span class="sr-only">Open sidebar</span>
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                    </svg>
+                </button>
+                <div class="mb-2 md:flex md:items-center md:justify-between">
+                    <div class="min-w-0 flex-1">
+                        <h2 class="text-2xl font-bold leading-7 text-slate-900 sm:truncate sm:text-3xl">Tasks</h2>
+                    </div>
+                </div>
+
+                <div class="ml-auto flex items-center space-x-4">
+                    <button class="rounded-full p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-500">
+                        <span class="sr-only">Notifications</span>
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0" />
+                        </svg>
+                    </button>
+                    <div class="h-8 w-8 rounded-full bg-slate-200 border border-slate-300"></div>
+                </div>
+            </header>
+
+            <main class="py-6 px-4 sm:px-6 lg:px-8">
+
+                <div class="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
+                    
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                                    <th class="px-6 py-3">Title</th>
+                                    <th class="px-6 py-3">Task Description</th>
+                                    <th class="px-6 py-3">Status</th>
+                                    <th class="px-6 py-3">Date</th>
+                                    <th class="px-6 py-3">Time</th>
+                                    <th class="px-6 py-3 text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-150 bg-white text-sm text-slate-600" id="display">
+                                   
+                            </tbody>
+                        </table>
+                    </div>
+
+                <div id="crud-modal" tabindex="-1" aria-hidden="true" class=" hidden overflow-y-auto overflow-x-hidden fixed absolute top-50 right-50% left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full">
+                    <div class="relative p-4 w-full max-w-md max-h-full">
+                        <!-- Modal content -->
+                        <div class="relative bg-neutral-primary-soft border border-default rounded-base shadow-sm p-4 md:p-6">
+                            <!-- Modal header -->
+                            <div class="flex items-center justify-between border-b border-default pb-4 md:pb-5">
+                                <h3 class="text-lg font-medium text-heading">
+                                    Create new task
+                                </h3>
+                                <button type="button" class="text-body bg-transparent hover:bg-neutral-tertiary hover:text-heading rounded-base text-sm w-9 h-9 ms-auto inline-flex justify-center items-center" data-modal-hide="crud-modal">
+                                    <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 17.94 6M18 18 6.06 6"/></svg>
+                                    <span class="sr-only">Close modal</span>
+                                </button>
+                            </div>
+                            <!-- Modal body -->
+                            <form action="#">
+                                <div class="grid gap-4 grid-cols-2 py-4 md:py-6">
+                                    <div class="col-span-2">
+                                        <label for="name" class="block mb-2.5 text-sm font-medium text-heading">Name</label>
+                                        <input type="text" name="name" id="name" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="Type product name" required="">
+                                    </div>
+                                    <div class="col-span-2 sm:col-span-1">
+                                        <label for="date" class="block mb-2.5 text-sm font-medium text-heading">Date</label>
+                                        <input type="date" name="date" id="date" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="$2999" required="">
+                                    </div>
+                                    
+                                    <div class="col-span-2">
+                                        <label for="description" class="block mb-2.5 text-sm font-medium text-heading">Product Description</label>
+                                        <textarea id="description" rows="4" class=" bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full p-3.5 shadow-xs placeholder:text-body" placeholder="Write product description here"></textarea>                    
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-4 border-t border-default pt-4 md:pt-6">
+                                    <button type="submit" class="inline-flex items-center  text-white bg-indigo-600 hover:bg-indigo-500 rounded-lg box-border border border-transparent focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">
+                                        <svg class="w-4 h-4 me-1.5 -ms-0.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7 7V5"/></svg>
+                                        Add new product
+                                    </button>
+                                    <button data-modal-hide="crud-modal" type="button" class="text-body bg-neutral-secondary-medium rounded-lg box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">Cancel</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- add task -->
+
+    <div id="showTask" tabindex="-1" aria-hidden="true" class="hidden bg-slate-100 absolute overflow-y-auto overflow-x-hidden  top-50% right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full">
+      <div class="absolute flex justify-center items-center p-4  bg-slate-400 addTask">
+          <!-- Modal content -->
+          <div class="bg-slate-100 border border-default rounded-base shadow-sm p-4 md:p-6">
+              <!-- Modal header -->
+              <div class="flex items-center justify-between border-b border-default pb-4 md:pb-5">
+                  <h3 class="text-lg font-medium text-heading">
+                      Create new task
+                  </h3>
+                  <button type="button" id="close" class="text-body bg-transparent hover:bg-neutral-tertiary hover:text-heading rounded-base text-sm w-9 h-9 ms-auto inline-flex justify-center items-center" data-modal-hide="crud-modal">
+                      <span class="text-lg font-semibold">x</span>
+                  </button>
+              </div>
+              <!-- Modal body -->
+              <form action="#">
+                  <div class="grid gap-4 grid-cols-2 py-4 md:py-6">
+                      <div class="col-span-2">
+                          <label for="name" class="block mb-2.5 text-sm font-medium text-heading">Task Title</label>
+                          <input type="text" name="name" id="title" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="Type product name" required="">
+                      </div>
+                      <div class="col-span-2">
+                          <label for="description" class="block mb-2.5 text-sm font-medium text-heading">Task Description</label>
+                          <textarea id="description" rows="4" class=" bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full p-3.5 shadow-xs placeholder:text-body" placeholder="Write product description here"></textarea>                    
+                      </div>
+                      <div class="col-span-2 flex justify-center items-center gap-3 w-full">
+
+                          <div class="">
+                              <input type="date" name="date" id="date" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="$2999" required="">
+                          </div>
+                          
+                          <div class="">
+                              <input type="time" id="time" rows="4" class=" bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full p-3.5 shadow-xs placeholder:text-body" placeholder="Write product description here"></textarea>                    
+                          </div>
+                      </div>
+                  </div>
+                  <div class="flex items-center space-x-4  border-default pt-4 md:pt-6">
+                      <button type="submit" id="subTask" class="inline-flex items-center  text-white bg-indigo-600 hover:bg-indigo-500 rounded-lg box-border border border-transparent focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">
+                          <svg class="w-4 h-4 me-1.5 -ms-0.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7 7V5"/></svg>
+                          Add new task
+                      </button>
+                  </div>
+              </form>
+          </div>
+      </div>
+  </div> 
+    <script src="./assets/getTask.js"></script>
+    <script src="./assets/delete_task.js"></script>
+    <script src="./assets/task.js"></script>
+    <script src="./assets/user.js"></script>
+    <script src="./assets/completeTask.js"></script>
+
+</body>
+</html>
+
